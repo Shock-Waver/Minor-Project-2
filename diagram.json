@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "author": "Prithish",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 200,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -20,
+      "left": 0,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": 0,
+      "left": 340,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr",
+      "top": 100,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg",
+      "top": 130,
+      "left": 340,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rb",
+      "top": 160,
+      "left": 380,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "start",
+      "top": 440,
+      "left": 20,
+      "attrs": {
+        "color": "blue",
+        "label": "START",
+        "key": "s"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "react",
+      "top": 440,
+      "left": 120,
+      "attrs": {
+        "color": "green",
+        "label": "REACT",
+        "key": " "
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset",
+      "top": 440,
+      "left": 220,
+      "attrs": {
+        "color": "red",
+        "label": "RESET",
+        "key": "r"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "lcd:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "purple",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "orange",
+      []
+    ],
+    [
+      "uno:9",
+      "rr:1",
+      "red",
+      []
+    ],
+    [
+      "rr:2",
+      "rgb:R",
+      "red",
+      []
+    ],
+    [
+      "uno:10",
+      "rg:1",
+      "green",
+      []
+    ],
+    [
+      "rg:2",
+      "rgb:G",
+      "green",
+      []
+    ],
+    [
+      "uno:11",
+      "rb:1",
+      "blue",
+      []
+    ],
+    [
+      "rb:2",
+      "rgb:B",
+      "blue",
+      []
+    ],
+    [
+      "rgb:COM",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:2",
+      "start:1.l",
+      "blue",
+      []
+    ],
+    [
+      "uno:3",
+      "react:1.l",
+      "green",
+      []
+    ],
+    [
+      "uno:4",
+      "reset:1.l",
+      "yellow",
+      []
+    ],
+    [
+      "start:2.l",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "react:2.l",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "reset:2.l",
+      "uno:GND.3",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
